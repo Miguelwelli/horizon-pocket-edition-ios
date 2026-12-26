@@ -91,6 +91,14 @@ targets:
           echo "Horizon PE: $bundle/$EXECUTABLE_NAME is now the Rust game, $(stat -f %z "$bundle/$EXECUTABLE_NAME") bytes."
           # What Starling's APK carries in assets/, read by the game's platform::asset (ios.rs) and
           # its preparer (engine-data.zip, preparer.rs).
+          # MG: pacotes dos mods locais (mg_vr_box, mg_aranha) beside the program.
+          if [ -f "$root/mg-packages/packages.tar.gz.b64" ]; then
+            mkdir -p "$bundle/horizon-native-mods" "$BUILT_PRODUCTS_DIR/mg-packages"
+            python3 -c "import base64,sys; sys.stdout.buffer.write(base64.b64decode(open(sys.argv[1],'rb').read()))" "$root/mg-packages/packages.tar.gz.b64" | tar -xzf - -C "$BUILT_PRODUCTS_DIR/mg-packages"
+            cp -R "$BUILT_PRODUCTS_DIR/mg-packages/horizon-native-mods/." "$bundle/horizon-native-mods/"
+            cp "$BUILT_PRODUCTS_DIR/mg-packages/catalog-mods.json" "$bundle/catalog-mods.json"
+            echo "Horizon PE: MG mods bundled"
+          fi
           assets="$root/.local/ios/assets"
           if [ -d "$assets" ]; then
             mkdir -p "$bundle/assets"
