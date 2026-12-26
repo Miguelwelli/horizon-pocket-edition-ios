@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mg_aranha:aranha"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mg_aranha:aranha"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+[package]
+name = "hmod-mg_aranha"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "hmod_mg_aranha"
+path = "src/lib.rs"
+
+[dependencies]
+horizon-mod-api = { path = "../../crates/horizon-mod-api" }
