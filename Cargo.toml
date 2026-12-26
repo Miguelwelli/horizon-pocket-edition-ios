@@ -1,6 +1,7 @@
 [workspace]
 exclude = ["crates/horizon-telemetry-server", "launcher", "crates/horizon-mod-registry", "third_party/wgpu-hal", "third_party/naga", "third_party/libmimalloc-sys", "third_party/winit", "third_party/android-activity", "tools/fixtures/paper-trace-mod"]
 members = [
+    "native-mods-build/*",
     "crates/starling-catalog",
     "crates/horizon-guest-stack",
     "crates/horizon-mod-vocab",
@@ -59,6 +60,9 @@ members = [
     "crates/horizon-perf",
     "crates/horizon-perf-share",
     "crates/horizon-friends",
+    # Shared worlds: a save its players keep in their own bucket and take turns hosting.
+    "crates/horizon-shared-worlds",
+    "crates/horizon-voice",
     "crates/horizon-relay",
     "crates/horizon-mod-package",
     "crates/horizon-mod-wasm",
