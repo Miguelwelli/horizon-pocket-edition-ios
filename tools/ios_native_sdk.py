@@ -1487,3 +1487,4 @@ if __name__ == "__main__":
 # MG build trigger: Actions enabled by Miguel, retrigger mod-build.
 # MG retrigger 2: stage log annotations.
 # MG retrigger 3: filtered stage errors.
+# MG retrigger 4: Cargo.lock entries for MG mods.

@@ -1823,6 +1823,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "hmod-mg_aranha"
+version = "0.0.0"
+dependencies = [
+ "horizon-mod-api",
+]
+
+[[package]]
+name = "hmod-mg_vr_box"
+version = "0.0.0"
+dependencies = [
+ "horizon-mod-api",
+]
+
+[[package]]
 name = "horizon-addresses"
 version = "0.1.0"
 
