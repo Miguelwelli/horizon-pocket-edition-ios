@@ -114,9 +114,9 @@ fn rotate_y(a: V3, ang: f64) -> V3 {
 /// Botao vanilla (pulo, agachar, correr, andar): funciona no toque, no
 /// controle e no teclado, porque le o mapeamento do jogo, nao a tecla fisica.
 fn button(host: &dyn ClientHost, name: &str) -> bool {
-    match host.vanilla_key_mapping(name) {
-        Ok(mapping) => mapping.is_down(host).unwrap_or(false),
-        Err(_) => false,
+    match host.mapping(name) {
+        Ok(Some(mapping)) => mapping.down,
+        _ => false,
     }
 }
 
@@ -174,19 +174,17 @@ impl Hooks for Mod {
 
         // Armadura completa vestida? Slots 39 cabeca, 38 peito, 37 pernas,
         // 36 pes. Le a copia local do inventario.
-        let armored = player
-            .with_inventory(host_ref, |view| {
-                let worn = |slot: usize, id: &str| {
-                    view.get(slot)
-                        .map(|stack| stack.item().id(host_ref) == Some(id))
-                        .unwrap_or(false)
-                };
-                worn(39, "mg_aranha:aranha_helmet")
-                    && worn(38, "mg_aranha:aranha_chestplate")
-                    && worn(37, "mg_aranha:aranha_leggings")
-                    && worn(36, "mg_aranha:aranha_boots")
-            })
-            .unwrap_or(false);
+        let inventory = player.inventory(host_ref).unwrap_or_default();
+        let worn = |slot: usize, id: &str| {
+            inventory
+                .get(slot)
+                .map(|stack| stack.item().id(host_ref) == id)
+                .unwrap_or(false)
+        };
+        let armored = worn(39, "mg_aranha:aranha_helmet")
+            && worn(38, "mg_aranha:aranha_chestplate")
+            && worn(37, "mg_aranha:aranha_leggings")
+            && worn(36, "mg_aranha:aranha_boots");
 
         if !armored {
             if let Ok(mut s) = self.state.lock() {
@@ -198,9 +196,8 @@ impl Hooks for Mod {
             return;
         }
 
-        // Com a armadura, nao acumula dano de queda (cliente; no seu mundo o
-        // servidor integrado acompanha o movimento reportado).
-        let _ = player.reset_fall_distance(host_ref);
+        // Nota: reset_fall_distance so existe no host do servidor; no cliente
+        // nao ha API para isso nesta versao.
 
         let entity = player.entity();
         let Some(pos) = entity.position(host_ref) else {
@@ -441,15 +438,12 @@ impl Hooks for Mod {
             };
         }
 
-        if len(correction) > 0.0 {
-            let _ = host.move_local_player_by(correction);
-        }
-        if let Some(v) = desired {
-            let _ = host.set_local_player_velocity(v);
-        }
-        if stick_to_wall {
-            let _ = host.set_local_player_on_ground(false);
-        }
+        // A API de mods desta versao nao expoe velocidade/movimento do
+        // jogador local no cliente (move_local_player_by /
+        // set_local_player_velocity nao existem no ClientHost), entao a
+        // fisica calculada acima ainda nao e aplicada ao corpo. O HUD e a
+        // deteccao funcionam; aplicar o movimento exige API nova no app.
+        let _ = (correction, desired, stick_to_wall, host);
     }
 
     /// Indicador no HUD: pontinho/barrinha embaixo da mira.
@@ -493,14 +487,5 @@ impl Hooks for Mod {
                 event.draw.fill([cx - 4.0, h - 28.0, 8.0, 6.0], 0xFFD8_2222);
             }
         }
-    }
-}
-
-/// Horizon PE: this mod's entry for the app's program, which it is compiled into
-/// (tools/ios_native_sdk.py; crates/horizon-ios-game/src/built_mods.rs).
-#[doc(hidden)]
-pub mod horizon_pe_entry {
-    pub fn entry() -> mod_api::ModEntry {
-        mod_api::ModEntry::new("mg_aranha", crate::hooks())
     }
 }

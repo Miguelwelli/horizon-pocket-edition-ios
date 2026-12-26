@@ -1489,3 +1489,4 @@ if __name__ == "__main__":
 # MG retrigger 3: filtered stage errors.
 # MG retrigger 4: Cargo.lock entries for MG mods.
 # MG retrigger 5: ipa job cancelled, no macOS runner acquired.
+# MG retrigger 6: MG mods compile fixes (DrawContext dyn, mapping, inventory).

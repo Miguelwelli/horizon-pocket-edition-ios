@@ -17,7 +17,7 @@ use mod_api::{ClientHost, GuiLayerPostEvent, Hooks};
 struct Mod;
 
 /// Desenha uma mira simples (cruz) centrada em (`cx`, `cy`), em pixels de GUI.
-fn crosshair(draw: &mod_api::DrawContext, cx: f32, cy: f32) {
+fn crosshair(draw: &mut dyn mod_api::DrawContext, cx: f32, cy: f32) {
     // Sombra escura atras, para a mira aparecer em qualquer fundo.
     draw.fill([cx - 8.0, cy - 2.0, 16.0, 4.0], 0xAA00_0000);
     draw.fill([cx - 2.0, cy - 8.0, 4.0, 16.0], 0xAA00_0000);
@@ -41,16 +41,7 @@ impl Hooks for Mod {
         // original, que fica bem no centro da tela.
         event.draw.fill([w / 2.0 - 8.0, 0.0, 16.0, h], 0xFF00_0000);
         // Uma mira no centro de cada metade.
-        crosshair(&event.draw, w / 4.0, h / 2.0);
-        crosshair(&event.draw, w * 3.0 / 4.0, h / 2.0);
-    }
-}
-
-/// Horizon PE: this mod's entry for the app's program, which it is compiled into
-/// (tools/ios_native_sdk.py; crates/horizon-ios-game/src/built_mods.rs).
-#[doc(hidden)]
-pub mod horizon_pe_entry {
-    pub fn entry() -> mod_api::ModEntry {
-        mod_api::ModEntry::new("mg_vr_box", crate::hooks())
+        crosshair(event.draw, w / 4.0, h / 2.0);
+        crosshair(event.draw, w * 3.0 / 4.0, h / 2.0);
     }
 }
