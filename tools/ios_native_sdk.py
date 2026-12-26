@@ -981,6 +981,27 @@ def add(index: Path, out: Path, wanted: list[str]) -> None:
         unpack(folder, mod_id, files, p)
         plans.append(p)
 
+    # MG (Miguel + Jarvis): os mods locais desta versao entram junto dos do catalogo.
+    mg_tar = ROOT / "mg-packages" / "packages.tar.gz.b64"
+    if mg_tar.exists():
+        import base64 as _b64, tarfile as _tar
+        raw = _b64.b64decode(mg_tar.read_bytes())
+        with _tar.open(fileobj=io.BytesIO(raw), mode="r:gz") as _t:
+            mg_members = {m.name: _t.extractfile(m).read() for m in _t.getmembers() if m.isfile()}
+        for mod_id in ("mg_vr_box", "mg_aranha"):
+            prefix = f"horizon-native-mods/{mod_id}/"
+            files = {n[len(prefix):]: d for n, d in mg_members.items() if n.startswith(prefix)}
+            p = plan(files)
+            for name, data in files.items():
+                target = out / "horizon-native-mods" / mod_id / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+            unpack(folder, mod_id, files, p)
+            # A crate local usa caminho relativo (o absoluto do add e do runner).
+            cargo = folder / mod_id / "Cargo.toml"
+            cargo.write_text(cargo.read_text(encoding="utf-8").replace(
+                (ROOT / "crates" / API).as_posix(), "../../crates/" + API), encoding="utf-8")
+            plans.append(p)
     workspace_member()
     manifest = GAME / "Cargo.toml"
     text = manifest.read_text(encoding="utf-8")
