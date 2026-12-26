@@ -1491,3 +1491,4 @@ if __name__ == "__main__":
 # MG retrigger 5: ipa job cancelled, no macOS runner acquired.
 # MG retrigger 6: MG mods compile fixes (DrawContext dyn, mapping, inventory).
 # MG retrigger 7: macOS runner capacity, retry.
+# MG retrigger 8: macOS runner capacity, retry again.
