@@ -724,14 +724,13 @@ impl Game<'_> {
     /// mouse's would (`Entity.turn`).
     pub(in crate::game) fn touch_gyro(&mut self) {
         #[cfg(any(target_os = "android", target_os = "ios"))]
+        // MG: sem exigir modo Touch, para o giroscopio funcionar com controle conectado.
         let wanted = self.touch.live
             && self.mobile.controls.editor.is_none()
-            && self.has_touch()
             && self.mobile.controls.settings.gyroscope;
         #[cfg(not(any(target_os = "android", target_os = "ios")))]
         let wanted = self.touch.live
             && self.touch.editor.is_none()
-            && self.has_touch()
             && self.player.is_some()
             && self.touch.config.as_ref().is_some_and(|c| c.gyro);
         #[cfg(any(target_os = "android", target_os = "ios"))]
@@ -1436,7 +1435,8 @@ impl Game<'_> {
             let (ox, oy) = Self::creative_origin(&batch);
             return self.creative_screen.inside_scrollbar(x - ox, y - oy);
         }
-        false
+        // A volume slider of voice chat's page is dragged, not scrolled past.
+        self.screen == Screen::Friends && self.voice_slider_under((x, y))
     }
 
     #[cfg(any(target_os = "android", target_os = "ios"))]
