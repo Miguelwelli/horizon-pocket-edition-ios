@@ -1494,3 +1494,4 @@ if __name__ == "__main__":
 # MG retrigger 8: macOS runner capacity, retry again.
 # MG retrigger 9: macOS runner capacity, retry.
 # MG retrigger 10: ipa job cancelled sem runner; simulator compilando.
+# MG retrigger 11: pacotes MG com lib.rs corrigidos (tar antigo sobrescrevia).

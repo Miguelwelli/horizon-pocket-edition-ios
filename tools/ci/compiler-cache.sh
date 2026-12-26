@@ -55,6 +55,13 @@ for attempt in 1 2; do
   status=0
   sccache "$@" 2> "$errors" || status=$?
   cat "$errors" >&2
+  if [ "$status" -ne 0 ]; then
+    # MG diagnostic: surface the first compiler/linker error lines as annotations.
+    grep -E '^(error|ld:|clang:|Undefined symbols|  \|| *-->|note:)' "$errors" | head -12 | while IFS= read -r line; do
+      esc=$(printf '%s' "$line" | sed 's/%/%25/g; s/\r/%0D/g')
+      echo "::error::MGERR $esc" >&2
+    done
+  fi
   if [ "$status" -ne 2 ] || ! grep -q '^sccache: error:' "$errors"; then
     exit "$status"
   fi
