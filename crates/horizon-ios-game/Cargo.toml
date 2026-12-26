@@ -13,9 +13,6 @@ path = "src/main.rs"
 
 # Everything is iOS-only: on other targets the program only says what it is for.
 [target.'cfg(target_os = "ios")'.dependencies]
-# The catalog mods this build has (tools/ios_native_sdk.py):
-hmod-mg_vr_box = { path = "../../native-mods-build/mg_vr_box" }
-hmod-mg_aranha = { path = "../../native-mods-build/mg_aranha" }
 # The game (Starling's), its iOS hooks (horizon-client/src/ios.rs) and its start (entry.rs).
 # `horizon-extras`, as Starling's Android library: Options' Horizon Settings and Mods, Play with
 # Friends and the cosmetics, which 0.8.0 had before Horizon put them behind the feature.
