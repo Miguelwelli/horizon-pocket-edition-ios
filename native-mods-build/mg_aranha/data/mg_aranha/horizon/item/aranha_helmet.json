@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:iron_helmet",
+  "components": {
+    "minecraft:equippable": {
+      "slot": "head",
+      "asset_id": "mg_aranha:aranha"
+    },
+    "minecraft:item_model": "mg_aranha:aranha_helmet"
+  }
+}

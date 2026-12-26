@@ -1,0 +1,10 @@
+{
+  "title": "itemGroup.mg_aranha.aranha",
+  "icon": "mg_aranha:aranha_chestplate",
+  "items": [
+    "mg_aranha:aranha_helmet",
+    "mg_aranha:aranha_chestplate",
+    "mg_aranha:aranha_leggings",
+    "mg_aranha:aranha_boots"
+  ]
+}

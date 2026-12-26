@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:iron_chestplate",
+  "components": {
+    "minecraft:equippable": {
+      "slot": "chest",
+      "asset_id": "mg_aranha:aranha"
+    },
+    "minecraft:item_model": "mg_aranha:aranha_chestplate"
+  }
+}

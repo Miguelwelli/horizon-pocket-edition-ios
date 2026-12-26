@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:iron_boots",
+  "components": {
+    "minecraft:equippable": {
+      "slot": "feet",
+      "asset_id": "mg_aranha:aranha"
+    },
+    "minecraft:item_model": "mg_aranha:aranha_boots"
+  }
+}

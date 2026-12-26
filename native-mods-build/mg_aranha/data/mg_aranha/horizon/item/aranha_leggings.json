@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:iron_leggings",
+  "components": {
+    "minecraft:equippable": {
+      "slot": "legs",
+      "asset_id": "mg_aranha:aranha"
+    },
+    "minecraft:item_model": "mg_aranha:aranha_leggings"
+  }
+}
