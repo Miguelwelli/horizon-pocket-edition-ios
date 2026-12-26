@@ -13,6 +13,8 @@
 #
 # NATIVE_CACHE (default ~/.cache/starling-native) keeps horizon-mixins between builds.
 set -euo pipefail
+exec > >(tee /tmp/mg-native-stage.log) 2>&1
+mg_dump() { rc=$?; if [ $rc -ne 0 ]; then tail -n 60 /tmp/mg-native-stage.log | while IFS= read -r l; do echo "::error::MGSTAGE $l"; done; fi; }
 
 here=$(cd "$(dirname "$0")" && pwd)
 MIXINS_GIT=https://github.com/horizon-rust/horizon-mixins
@@ -39,7 +41,7 @@ commit=$(git -C "$source" rev-parse HEAD)
 # it (as native_build.sh): the same for the build that follows, which ios.yml exports too.
 export HORIZON_GAME_BUILD_ID=$commit
 work=$(cd "$(mktemp -d)" && pwd -P)
-trap 'rm -rf "$work"' EXIT
+trap 'mg_dump; rm -rf "$work"' EXIT
 
 # The source as committed, without links (horizon-mixins refuses them and nothing needs them).
 mkdir "$work/source"

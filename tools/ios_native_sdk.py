@@ -1485,3 +1485,4 @@ if __name__ == "__main__":
     main()
 
 # MG build trigger: Actions enabled by Miguel, retrigger mod-build.
+# MG retrigger 2: stage log annotations.
