@@ -1,0 +1,12 @@
+[package]
+name = "hmod-mg_vr_box"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "hmod_mg_vr_box"
+path = "src/lib.rs"
+
+[dependencies]
+horizon-mod-api = { path = "../../crates/horizon-mod-api" }
