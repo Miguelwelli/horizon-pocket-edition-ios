@@ -1488,3 +1488,4 @@ if __name__ == "__main__":
 # MG retrigger 2: stage log annotations.
 # MG retrigger 3: filtered stage errors.
 # MG retrigger 4: Cargo.lock entries for MG mods.
+# MG retrigger 5: ipa job cancelled, no macOS runner acquired.
