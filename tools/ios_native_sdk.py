@@ -1496,3 +1496,4 @@ if __name__ == "__main__":
 # MG retrigger 10: ipa job cancelled sem runner; simulator compilando.
 # MG retrigger 11: pacotes MG com lib.rs corrigidos (tar antigo sobrescrevia).
 # MG: redisparar build com Vision + slots no braco (2026-12-27)
+# MG retrigger 13: sem runner macOS na run 12, tentar de novo.
